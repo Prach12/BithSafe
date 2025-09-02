@@ -1,78 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.github.ctrlv27.bithsafe">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permissions required for the app -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
-<!--    <uses-permission android:name="android.permission.CALL_PHONE" />-->
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.INTERNET" />
-<!--    <uses-permission android:name="android.permission.SEND_SMS" />-->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
 
     <application
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@mipmap/values"
-        tools:ignore="GoogleAppIndexingWarning">
+        android:theme="@style/Theme.BithSafe"
+        tools:targetApi="31">
 
-        <!-- Main Activity -->
         <activity
-            android:name=".MainActivity"
+            android:name=".LoginActivity"
             android:exported="true"
-            android:screenOrientation="portrait">
+            android:label="@string/app_name"
+            android:theme="@style/Theme.BithSafe">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- Login Activity -->
         <activity
-            android:name=".LoginActivity"
+            android:name=".MainActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            android:label="@string/app_name"
+            android:theme="@style/Theme.BithSafe" />
 
-        <!-- Location Service for background tracking -->
-        <service
-            android:name=".LocationService"
-            android:enabled="true"
+        <activity
+            android:name=".MapActivity"
             android:exported="false"
-            android:foregroundServiceType="location" />
+            android:label="@string/app_name"
+            android:theme="@style/Theme.BithSafe" />
 
-        <!-- Emergency Broadcast Receiver -->
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.BithSafe" />
+
+        <activity
+            android:name=".SignupActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.BithSafe" />
+
+        <activity
+            android:name=".TrustedContactsActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.BithSafe" />
+
+        <activity
+            android:name=".EditProfileActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.BithSafe" />
+
+        <activity
+            android:name=".AddContactActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.BithSafe" />
+
+        <activity
+            android:name=".EmergencyNumbersActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.BithSafe" />
+
         <receiver
             android:name=".EmergencyReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.github.ctrlv27.bithsafe.EMERGENCY_ACTION" />
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
             </intent-filter>
         </receiver>
 
-        <!-- Emergency Service for handling alerts -->
         <service
-            android:name=".EmergencyReceiver"
+            android:name=".LocationService"
             android:enabled="true"
-            android:exported="false" />
-
-        <!-- Permission for high-priority notifications -->
-        <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-
-        <!-- Meta-data for Firebase (if using Firebase) -->
-        <meta-data
-            android:name="com.google.android.gms.version"
-            android:value="@integer/google_play_services_version" />
+            android:exported="false"
+            android:foregroundServiceType="location" />
 
     </application>
 

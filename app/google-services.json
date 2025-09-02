@@ -1,13 +1,32 @@
 {
   "project_info": {
-    "project_number": "585285810609",
-    "project_id": "bithsafe-12528",
-    "storage_bucket": "bithsafe-12528.firebasestorage.app"
+    "project_number": "15744867896",
+    "project_id": "bithsafe-2c863",
+    "storage_bucket": "bithsafe-2c863.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:585285810609:android:6295824580305dfc356590",
+        "mobilesdk_app_id": "1:15744867896:android:829e50b8c60b7c339790cd",
+        "android_client_info": {
+          "package_name": "BithSafe.git"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUZ7BjC1ZOG0t2jdf8Tt0yivxBn3NXhOI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:15744867896:android:5d21da52e44c54cd9790cd",
         "android_client_info": {
           "package_name": "com.github.ctrlv27.bithsafe"
         }
@@ -15,7 +34,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCVyismpCxKfOJ0XONuG9UqFjChZAWK8F8"
+          "current_key": "AIzaSyCUZ7BjC1ZOG0t2jdf8Tt0yivxBn3NXhOI"
         }
       ],
       "services": {

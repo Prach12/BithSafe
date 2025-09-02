@@ -1,19 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BithSafe</string>
-    <string name="login_title">BithSafe Login</string>
-    <string name="email_hint">Email</string>
-    <string name="password_hint">Password</string>
-    <string name="login_button">Login</string>
-    <string name="register_button">Register</string>
-    <string name="sos_button">SOS</string>
-    <string name="logout_button">Logout</string>
-    <string name="emergency_message_hint">Emergency Message</string>
-    <string name="emergency_default_message">I need help! My location: </string>
-    <string name="permission_warning">Some permissions denied. App may not work properly.</string>
-    <string name="auth_failed">Authentication failed.</string>
-    <string name="registration_failed">Registration failed.</string>
-    <string name="registration_success">Registration successful.</string>
-    <string name="fill_all_fields">Please fill all fields</string>
-    <string name="emergency_activated">Emergency alert activated!</string>
+    <string name="default_web_client_id">YOUR_WEB_CLIENT_ID</string>
 </resources>

@@ -1,0 +1,45 @@
+# User table, keyed by Firebase Auth UID.
+type User @table {
+  id: String! @default(expr: "auth.uid")
+  email: String!
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+# Document table, to store user's documents.
+type Document @table {
+  id: UUID! @default(expr: "uuidV4()")
+  owner: User!
+  title: String!
+  description: String
+  fileUrl: String!
+  fileHash: String!
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+# Evidence table, to store evidence related to a document.
+type Evidence @table {
+  id: UUID! @default(expr: "uuidV4()")
+  document: Document!
+  notes: String
+  fileUrl: String
+  fileHash: String
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+# AuditTrail table, acting as our private blockchain ledger.
+# Each entry is a "block" in the chain.
+type AuditTrail @table {
+  id: UUID! @default(expr: "uuidV4()")
+  document: Document!
+  user: User!
+  action: String! # e.g., "DOCUMENT_CREATED", "EVIDENCE_ADDED"
+  timestamp: Timestamp! @default(expr: "request.time")
+
+  # This is the cryptographic hash of the current block's data.
+  # We'll compute this in our backend logic before saving.
+  blockHash: String! @unique
+
+  # This links the block to the previous one, forming the chain.
+  # The first block for a document will have this set to a known value (e.g., "GENESIS").
+  previousBlockHash: String!
+}
